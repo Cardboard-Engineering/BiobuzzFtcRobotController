@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.Gamepad;
+import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.teamcode.hardware.IDriveHardware;
 import org.firstinspires.ftc.teamcode.hardware.SwyftDriveV2Hardware;
 
@@ -16,7 +17,10 @@ public class FullThrottleTeleOp extends LinearOpMode {
 
 		Gamepad gamepad = gamepad1;
 
-		IDriveHardware driveHardware = new SwyftDriveV2Hardware(hardwareMap);
+		IDriveHardware driveHardware = new SwyftDriveV2Hardware(hardwareMap, 2.0f);
+
+		ElapsedTime elapsedTime = new ElapsedTime();
+		float lastTime = 0.0f;
 
 		telemetry.addData("Status", "Waiting for start");
 		telemetry.update();
@@ -26,8 +30,13 @@ public class FullThrottleTeleOp extends LinearOpMode {
 		telemetry.addData("Status", "Starting");
 		telemetry.update();
 
+		elapsedTime.reset();
 		while (opModeIsActive()) {
-			driveHardware.drive(0.0f, gamepad.right_trigger_pressed ? 1.0f : 0.0f, 0.0f);
+			float time = (float) elapsedTime.seconds();
+			float deltaTime = time - lastTime;
+			lastTime = time;
+
+			driveHardware.drive(0.0f, gamepad.right_trigger_pressed ? 1.0f : 0.0f, deltaTime);
 
 			telemetry.addData("Status", "Running");
 			telemetry.update();
