@@ -2,10 +2,11 @@ package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.hardware.Gamepad;
 
 import com.qualcomm.robotcore.util.ElapsedTime;
+import org.firstinspires.ftc.teamcode.hardware.BasicGamepad;
 import org.firstinspires.ftc.teamcode.hardware.IDriveHardware;
+import org.firstinspires.ftc.teamcode.hardware.IGamepad;
 import org.firstinspires.ftc.teamcode.hardware.SwyftDriveV2Hardware;
 
 @TeleOp(name="Drive TeleOp")
@@ -16,9 +17,8 @@ public class DriveTeleOp extends LinearOpMode {
 		telemetry.addData("Status", "Initialising");
 		telemetry.update();
 
-		Gamepad gamepad = gamepad1;
-
-		IDriveHardware driveHardware = new SwyftDriveV2Hardware(hardwareMap, 2.0f);
+		IDriveHardware driveHardware = new SwyftDriveV2Hardware(hardwareMap, 4.0f);
+		IGamepad gamepad = new BasicGamepad(gamepad1);
 
 		ElapsedTime elapsedTime = new ElapsedTime();
 		float lastTime = 0.0f;
@@ -37,7 +37,7 @@ public class DriveTeleOp extends LinearOpMode {
 			float deltaTime = time - lastTime;
 			lastTime = time;
 
-			driveHardware.drive(gamepad.left_stick_x, gamepad.left_stick_y, gamepad.right_stick_x, deltaTime);
+			driveHardware.drive(gamepad.getLeftStickX(), gamepad.getLeftStickY(), gamepad.getRightStickX(), deltaTime);
 
 			telemetry.addData("Status", "Running");
 			telemetry.update();

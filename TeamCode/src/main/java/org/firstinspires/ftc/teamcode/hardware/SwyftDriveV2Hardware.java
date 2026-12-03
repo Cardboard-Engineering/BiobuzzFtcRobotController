@@ -21,7 +21,7 @@ public class SwyftDriveV2Hardware implements IDriveHardware {
 		mBackRight = hardwareMap.get(DcMotor.class, "back_right_wheel");
 
 		mFrontRight.setDirection(DcMotor.Direction.REVERSE);
-		mBackRight.setDirection(DcMotor.Direction.FORWARD);
+		mBackRight.setDirection(DcMotor.Direction.REVERSE);
 
 		mFrontLeft.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 		mFrontRight.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
